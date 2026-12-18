@@ -1,5 +1,5 @@
 PREFIX ?= /usr/local/bin
-VERSION := 1.0.0
+VERSION := 1.1.0
 
 .PHONY: build build-all test install uninstall clean
 

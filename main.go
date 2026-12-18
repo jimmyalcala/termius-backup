@@ -16,7 +16,7 @@ import (
 
 const (
 	appName   = "termius-backup"
-	version   = "1.0.0"
+	version   = "1.1.0"
 	backupExt = ".tbk"
 )
 
@@ -376,6 +376,7 @@ Usage:
   tb <output-file>          Backup to specific file
   tb restore <backup-file>  Restore from a backup
   tb list <backup-file>     Show backup contents
+  tb termimus [backup-file] Export a backup Termimus can restore
   tb update                 Update tb to latest version
   tb help                   Show this help
   tb --version              Show version
@@ -389,6 +390,8 @@ Examples:
   tb my-hosts.tbk                 # Backup to specific file
   tb restore my-hosts.tbk         # Restore from backup
   tb list my-hosts.tbk            # Show backup contents
+  tb termimus                     # Termimus backup from this machine's Termius
+  tb termimus my-hosts.tbk        # Termimus backup from a .tbk file
 `, appName, version)
 }
 
@@ -412,6 +415,8 @@ func main() {
 			os.Exit(1)
 		}
 		list(os.Args[2])
+	case "termimus":
+		exportTermimus(os.Args[2:])
 	case "update":
 		selfUpdate()
 	case "version", "-v", "--version":
